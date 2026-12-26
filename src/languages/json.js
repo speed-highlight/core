@@ -11,7 +11,7 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	},
 	{
 		type: 'var',
-		match: /(("|')((?!\2)[^\r\n\\]|\\[^])*\2|[a-zA-Z]\w*)(?=\s*:)/g
+		match: /(("|')((?!\2)[^\r\n\\]|\\[^])*\2|[a-zA-Z_$][\w$]*)(?=\s*:)/g
 	},
 	{
 		expand: 'str'
@@ -21,7 +21,7 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	},
 	{
 		type: 'num',
-		match: /\bnull\b/g
+		match: /\b(null|Infinity|NaN)\b/g
 	},
 	{
 		type: 'bool',

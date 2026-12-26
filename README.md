@@ -85,7 +85,7 @@ Highlighters trade size for fidelity: TextMate engines (Shiki, starry-night) are
 
 - Sizes: min+gzip of the installed packages at the versions shown; per-language is the range over the benchmark corpus; starry-night from its README.
 - Wrappers reuse an engine and its numbers: lowlight and refractor (highlight.js, Prism), rehype-pretty-code and bright (Shiki), [emphasize](https://github.com/wooorm/emphasize) and [cli-highlight](https://github.com/felixfbecker/cli-highlight) (highlight.js to ANSI).
-- Build-time highlighting where bytes do not matter: use Shiki. At runtime, speed-highlight with all 34 of its grammars bundled in one file weighs 9.1 kB gzip, about the size of highlight.js's core without any grammar.
+- Build-time highlighting where bytes do not matter: use Shiki. At runtime, speed-highlight with all 34 of its grammars bundled in one file weighs 9.3 kB gzip, about the size of highlight.js's core without any grammar.
 
 ## Web usage
 

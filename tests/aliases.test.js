@@ -24,7 +24,10 @@ test('a custom set answers to the aliases of its languages', async () => {
 	setLoader(defaultLoader);
 });
 
-test('jsonc and json5 comments are comments', async () => {
+test('jsonc and json5 are read as such', async () => {
 	strictEqual(await highlightHTML('// 1 true', 'jsonc', { block: false }), '<span class="shj-syn-cmnt">// 1 true</span>');
 	match(await highlightHTML('{ "url": "http://a" /* 1 */ }', 'json5'), /str">"http:\/\/a"<.*cmnt">\/\* 1 \*\/</);
+	for (let key of ['$ref', '_id', 'a$b'])
+		strictEqual(await highlightHTML(`${key}:`, 'json5', { block: false }), `<span class="shj-syn-var">${key}</span>:`);
+	strictEqual(await highlightHTML('NaN', 'json5', { block: false }), '<span class="shj-syn-num">NaN</span>');
 });
