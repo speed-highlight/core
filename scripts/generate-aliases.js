@@ -5,7 +5,7 @@ import fs from 'node:fs';
 const src = new URL('../src/', import.meta.url), aliases = {};
 
 for (const file of fs.readdirSync(new URL('languages', src)).sort())
-	for (const alias of fs.readFileSync(new URL(`languages/${file}`, src), 'utf8').match(/@alias (.+)/)?.[1].split(', ') ?? []) {
+	for (const alias of fs.readFileSync(new URL(`languages/${file}`, src), 'utf8').match(/@alias (.+)/)?.[1].toLowerCase().match(/[^\s,]+/g) ?? []) {
 		if (aliases[alias] || fs.existsSync(new URL(`languages/${alias}.js`, src)))
 			throw new Error(`the @alias ${alias} of ${file} is already taken`);
 		aliases[alias] = file.slice(0, -3);
