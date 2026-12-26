@@ -1,7 +1,8 @@
 /**
  * Reproducible speed comparison against other highlighters. Run with
  * `npm run benchmark`; add `-- --write` to update the README's Benchmark
- * section. Deliberately not part of `npm run build`: a shared CI runner is
+ * section. It measures dist/, so run `npm run build` first after a source
+ * change. Deliberately not part of `npm run build`: a shared CI runner is
  * the worst machine to publish a comparison from, so the README's numbers
  * are refreshed by hand from a quiet one (named in the output header).
  *

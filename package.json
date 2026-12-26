@@ -41,7 +41,7 @@
   },
   "scripts": {
     "build": "bash .github/workflows/build.sh",
-    "benchmark": "node benchmarks/benchmark.js",
+    "benchmark": "npm ci --prefix benchmarks && node benchmarks/benchmark.js",
     "test": "node --test tests/*.test.js"
   },
   "repository": {
