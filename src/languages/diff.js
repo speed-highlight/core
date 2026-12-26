@@ -1,5 +1,6 @@
 /**
  * @name Diff
+ * @alias patch
  */
 export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	{

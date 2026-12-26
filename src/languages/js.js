@@ -1,5 +1,6 @@
 /**
  * @name JavaScript
+ * @alias javascript, jsx, mjs, cjs
  * @support basic syntax, regex, jsdoc, json, template literals
  * @detect ⛔ reported as TypeScript
  */

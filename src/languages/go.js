@@ -1,5 +1,6 @@
 /**
  * @name Go
+ * @alias golang
  */
 export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	{
