@@ -54,8 +54,8 @@ export type ShjRule = {
     match?: undefined;
 } | {
     match: ShjMatcher;
-    type?: ShjToken;
-    sub?: string | ShjGrammar | ((code: string) => string | ShjLanguageData);
+    type?: ShjToken | undefined;
+    sub?: undefined | string | ShjGrammar | ((code: string) => string | ShjLanguageData);
     expand?: undefined;
 };
 /**
