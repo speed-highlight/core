@@ -1,6 +1,6 @@
 /**
  * Measures a single highlighter and reports its numbers back over IPC. Forked
- * once per library by scripts/benchmark.js; running it directly does nothing
+ * once per library by benchmarks/benchmark.js; running it directly does nothing
  * unless given `--measure <library>`.
  *
  * One library per process is what keeps the comparison honest: cold start is

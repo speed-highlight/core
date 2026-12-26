@@ -1,0 +1,11 @@
+{
+  "name": "speed-highlight-benchmarks",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "highlight.js": "^11.13.0",
+    "prismjs": "^1.30.0",
+    "shiki": "^4.8.2",
+    "sugar-high": "^2.8.2"
+  }
+}

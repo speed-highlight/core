@@ -240,7 +240,7 @@ Give a language name and the main entry loads its grammar, so its functions are 
 | HTTP | `shj-lang-http` | keywork, string, punctuation, variable, version | ✅ | [`986 B`](src/languages/http.js) |
 | INI | `shj-lang-ini` |  | ❌ | [`158 B`](src/languages/ini.js) |
 | Java | `shj-lang-java` |  | ✅ | [`457 B`](src/languages/java.js) |
-| JavaScript | `shj-lang-js` | basic syntax, regex, jsdoc, json, template literals | ⛔ reported as TypeScript | [`820 B`](src/languages/js.js) |
+| JavaScript | `shj-lang-js` | basic syntax, regex, jsdoc, json, template literals | ⛔ reported as TypeScript | [`830 B`](src/languages/js.js) |
 | JSDoc | `shj-lang-jsdoc` |  | ❌ | [`251 B`](src/languages/jsdoc.js) |
 | JSON | `shj-lang-json` | string, number, bool, ... | ❌ | [`172 B`](src/languages/json.js) |
 | LeanPub Markdown | `shj-lang-leanpub-md` |  | ❌ | [`1.2 kB`](src/languages/leanpub-md.js) |
@@ -256,7 +256,7 @@ Give a language name and the main entry loads its grammar, so its functions are 
 | SQL | `shj-lang-sql` | number, string, function, ... | ✅ | [`1.7 kB`](src/languages/sql.js) |
 | TODO | `shj-lang-todo` |  | ❌ | [`185 B`](src/languages/todo.js) |
 | TOML | `shj-lang-toml` | comment, table, string, bool, variable | ❌ | [`236 B`](src/languages/toml.js) |
-| TypeScript | `shj-lang-ts` | js syntax, ts keyword, types | ✅ | [`911 B`](src/languages/ts.js) |
+| TypeScript | `shj-lang-ts` | js syntax, ts keyword, types | ✅ | [`922 B`](src/languages/ts.js) |
 | URI | `shj-lang-uri` |  | ✅ | [`176 B`](src/languages/uri.js) |
 | XML | `shj-lang-xml` |  | ✅ | [`530 B`](src/languages/xml.js) |
 | YAML | `shj-lang-yaml` | comment, numbers, variable, string, bool | ✅ | [`208 B`](src/languages/yaml.js) |
