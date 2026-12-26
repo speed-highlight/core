@@ -114,6 +114,8 @@ const buildModule = body => {
 		return null;
 
 	const source = body
+		// Give the README's inline loader table a string index for checkJs.
+		.replace('setLoader(name => ({', 'setLoader(name => /** @type {Record<string, () => ReturnType<typeof defaultLoader>>} */ ({')
 		.replace(/(from\s+)['"](?:npm:)?(@speed-highlight\/core[^'"]*)['"]/g, (_, from, spec) => `${from}'${rewriteSpec(spec)}'`)
 		.replace(/^import\s+['"][^'"]+\.css['"];?\s*$/gm, '');
 

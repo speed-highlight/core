@@ -140,10 +140,10 @@ import { setLoader, defaultLoader } from '@speed-highlight/core';
 setLoader(name => customs[name] ?? defaultLoader(name));
 
 // or allow only the languages your bundler can code-split
-setLoader(name => new Map(Object.entries({
+setLoader(name => ({
 	js: () => import('@speed-highlight/core/languages/js.js'),
 	css: () => import('@speed-highlight/core/languages/css.js'),
-})).get(name)?.());
+})[name]?.());
 ```
 
 For full tree-shaking, `tokenizeWith` takes every language from the caller, the sub-languages too (`html` uses `css` and `js`, `js` uses `jsdoc`, `todo` and `regex`). A missing one is left without inner highlighting:
