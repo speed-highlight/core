@@ -116,11 +116,12 @@ export function* tokenizer(src, lang, onToken, fallback) {
 			// repeats or drops it
 			i = first.index;
 			const part = first.part;
-			if (part.sub) {
-				const nested = typeof part.sub === 'function' ? part.sub(first.match)
-					: typeof part.sub === 'string' ? part.sub : /** @type {ShjLanguageData} */ (part);
-				yield* tokenizer(first.match, nested, onToken, part.type);
-			}
+			if (part.sub)
+				yield* tokenizer(first.match,
+					typeof part.sub === 'string' ? part.sub :
+					typeof part.sub === 'function' ? part.sub(first.match) :
+					/** @type {ShjLanguageData} */ (part),
+					onToken, part.type);
 			else
 				onToken(first.match, part.type);
 			i = first.end;
