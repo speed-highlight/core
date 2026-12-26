@@ -41,7 +41,7 @@
   },
   "scripts": {
     "build": "bash .github/workflows/build.sh",
-    "benchmark": "node scripts/benchmark.js",
+    "benchmark": "npm ci --prefix benchmarks && node benchmarks/benchmark.js",
     "test": "node --test tests/*.test.js"
   },
   "repository": {
@@ -76,12 +76,8 @@
     "@semantic-release/git": "^10.0.1",
     "@types/node": "^26.2.0",
     "esbuild": "^0.28.1",
-    "highlight.js": "^11.11.1",
     "lightningcss-cli": "^1.25.1",
-    "prismjs": "^1.30.0",
     "semantic-release": "^25.0.2",
-    "shiki": "^4.4.2",
-    "sugar-high": "^2.0.0",
     "typescript": "^5.3.3"
   },
   "release": {
