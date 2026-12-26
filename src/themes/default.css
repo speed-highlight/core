@@ -55,17 +55,17 @@
 .shj-syn-cmnt {font-style: italic}
 
 .shj-syn-err,
-.shj-syn-kwd {color: #e80062}
+.shj-syn-kwd {color: #d16}
 .shj-syn-num,
-.shj-syn-class {color: #c94f00}
+.shj-syn-class {color: #c40}
 .shj-numbers,
-.shj-syn-cmnt {color: #767676}
+.shj-syn-cmnt {color: #666}
 .shj-syn-insert,
-.shj-syn-str {color: #148837}
-.shj-syn-bool {color: #007db1}
+.shj-syn-str {color: #183}
+.shj-syn-bool {color: #17a}
 .shj-syn-type,
-.shj-syn-oper {color: #1d78c9}
+.shj-syn-oper {color: #27c}
 .shj-syn-section,
 .shj-syn-func {color: #84f}
 .shj-syn-deleted,
-.shj-syn-var {color: #e4242d}
+.shj-syn-var {color: #d23}
