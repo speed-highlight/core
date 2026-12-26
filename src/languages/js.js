@@ -26,7 +26,7 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 		sub: [
 			{
 				match: new class {
-					lastIndex = 0;
+					constructor() { this.lastIndex = 0; }
 					/** @param {string} str */
 					exec(str) {
 						let i = this.lastIndex,
