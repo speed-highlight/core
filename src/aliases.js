@@ -1,17 +1,17 @@
-// generated from the @alias tags of src/languages/*.js by scripts/generate-aliases.js
+// generated from the @alias tags of src/languages by scripts/generate-aliases.js
 export default /** @type {Record<string, string>} */ ({
-	dockerfile: 'docker',
-	javascript: 'js',
-	makefile: 'make',
-	markdown: 'md',
-	perl: 'pl',
-	plaintext: 'plain',
-	python: 'py',
-	rust: 'rs',
-	sh: 'bash',
-	shell: 'bash',
-	text: 'plain',
-	txt: 'plain',
-	typescript: 'ts',
-	yml: 'yaml',
+	"sh": "bash",
+	"shell": "bash",
+	"dockerfile": "docker",
+	"javascript": "js",
+	"makefile": "make",
+	"markdown": "md",
+	"perl": "pl",
+	"text": "plain",
+	"txt": "plain",
+	"plaintext": "plain",
+	"python": "py",
+	"rust": "rs",
+	"typescript": "ts",
+	"yml": "yaml"
 });
