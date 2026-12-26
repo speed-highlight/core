@@ -18,12 +18,10 @@
 import assert from 'node:assert';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
-import { createRequire } from 'node:module';
 import path from 'node:path';
 import { after, test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const require = createRequire(import.meta.url);
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const tmp = path.join(root, 'tests', '.tmp-snippets');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
@@ -103,7 +101,7 @@ const providers = {
 	lang: `const lang = 'js';`,
 	element: `const element = ${fakeElement};`,
 	elm: `const elm = ${fakeElement};`,
-	customs: `const customs = {};`,
+	customs: `const customs = /** @type {Record<string, import('../../dist/index.js').ShjGrammar>} */ ({});`,
 	setHtml: `const setHtml = () => {};`,
 	useState: `const useState = initial => [initial, () => {}];`,
 	useEffect: `const useEffect = effect => { const cleanup = effect(); if (typeof cleanup === 'function') cleanup(); };`,
@@ -153,16 +151,25 @@ for (const { name, file, module } of files) {
 	test(`${name} runs without errors (${path.basename(file)})`, () => import(pathToFileURL(file).href));
 }
 
-test('snippets have no type errors', () => {
+test('snippets and bundled grammars type-check', () => {
+	const grammars = path.join(tmp, 'grammars.mts');
+	fs.writeFileSync(grammars, `
+		import { highlightHTML } from '@speed-highlight/core';
+		import * as languages from '@speed-highlight/core/languages';
+		for (const grammar of Object.values(languages))
+			highlightHTML('example', grammar);
+	`);
+
 	try {
 		execFileSync(process.execPath, [
-			require.resolve('typescript/lib/tsc.js'),
-			'--noEmit', '--allowJs', '--checkJs', '--skipLibCheck',
+			fileURLToPath(new URL('./bin/tsc', import.meta.resolve('typescript/package.json'))),
+			'--ignoreConfig', '--types', 'node', '--exactOptionalPropertyTypes',
+			'--noEmit', '--allowJs', '--checkJs',
 			'--target', 'es2022', '--module', 'nodenext', '--moduleResolution', 'nodenext',
 			'--lib', 'es2022,dom,dom.iterable',
-			...files.map(({ file }) => file),
+			grammars, ...files.map(({ file }) => file),
 		], { cwd: root, encoding: 'utf8' });
 	} catch (error) {
-		assert.fail(`tsc found type errors in the documentation snippets:\n${error.stdout}`);
+		assert.fail(`Documentation type check failed:\n${error.stdout || error.message}`);
 	}
 });

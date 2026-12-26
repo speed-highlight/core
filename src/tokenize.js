@@ -17,8 +17,8 @@
  * @typedef {{ expand: ('num'|'str'|'strDouble'), match?: undefined }
  *   | {
  *       match: ShjMatcher,
- *       type?: ShjToken,
- *       sub?: string | ShjGrammar | ((code: string) => string | ShjLanguageData),
+ *       type?: ShjToken | undefined,
+ *       sub?: undefined | string | ShjGrammar | ((code: string) => string | ShjLanguageData),
  *       expand?: undefined
  *     }
  * } ShjRule
@@ -41,7 +41,7 @@
  */
 
 
-/** @type {Record<string, { type: ShjToken, match: RegExp }>} */
+/** @type {Record<string, { type: ShjToken, match: RegExp, sub?: undefined }>} */
 const expandData = {
 	num: {
 		type: 'num',
@@ -74,8 +74,6 @@ export function* tokenizer(src, lang, onToken, fallback) {
 	let i = 0;
 	try {
 		let m,
-			part,
-			first = {},
 			match,
 			cache = [],
 			// an unknown language leaves data undefined, the throw makes the catch emit plain text
@@ -84,9 +82,10 @@ export function* tokenizer(src, lang, onToken, fallback) {
 			arr = [.../** @type {ShjGrammar} */ (data.sub ?? data)];
 
 		while (i < src.length) {
-			first.index = null;
+			let first;
 			for (m = arr.length; m-- > 0;) {
-				part = arr[m].expand ? expandData[arr[m].expand] : arr[m];
+				const rule = arr[m],
+					part = rule.expand ? expandData[rule.expand] : rule;
 				// do not call again exec if the previous result is sufficient
 				if (cache[m] === undefined || cache[m].match.index < i) {
 					part.match.lastIndex = i;
@@ -101,25 +100,29 @@ export function* tokenizer(src, lang, onToken, fallback) {
 					cache[m] = { match, lastIndex: part.match.lastIndex };
 				}
 				// check if it the first match in the string
-				if (cache[m].match[0] && (cache[m].match.index <= first.index || first.index === null))
+				if (cache[m].match[0] && (!first || cache[m].match.index <= first.index))
 					first = {
-						part: part,
+						part,
 						index: cache[m].match.index,
 						match: cache[m].match[0],
 						end: cache[m].lastIndex
 					}
 			}
-			if (first.index === null)
+			if (!first)
 				break;
 			onToken(src.slice(i, first.index), data.type);
 			// consume the text before the match now, the match itself only once
 			// it is emitted, so a throw in a sub resumes on the match and never
 			// repeats or drops it
 			i = first.index;
-			if (first.part.sub)
-				yield* tokenizer(first.match, typeof first.part.sub === 'string' ? first.part.sub : (typeof first.part.sub === 'function' ? first.part.sub(first.match) : first.part), onToken, first.part.type);
+			const part = first.part;
+			if (part.sub) {
+				const nested = typeof part.sub === 'function' ? part.sub(first.match)
+					: typeof part.sub === 'string' ? part.sub : /** @type {ShjLanguageData} */ (part);
+				yield* tokenizer(first.match, nested, onToken, part.type);
+			}
 			else
-				onToken(first.match, first.part.type);
+				onToken(first.match, part.type);
 			i = first.end;
 		}
 		onToken(src.slice(i, src.length), data.type);

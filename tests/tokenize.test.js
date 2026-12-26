@@ -39,6 +39,12 @@ test('a nested sub is resolved from the given languages', async () => {
 	deepStrictEqual(collect(src, { sub: html }, { languages }), await collectAsync(src, 'html'));
 });
 
+test('a sub function is called on its rule', () => {
+	const rule = { match: /1/g, sub() { return this === rule ? json : []; } };
+
+	deepStrictEqual(collect('1', [rule]).filter(([, text]) => text), [['num', '1']]);
+});
+
 test('a language can be given by name', async () => {
 	let src = read('test.js');
 
