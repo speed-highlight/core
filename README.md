@@ -160,7 +160,7 @@ setLoader(name => ({
 })[name]?.());
 ```
 
-The loader is asked for the name as written, then for the real name of an alias: here `javascript` loads `js` too.
+The loader gets the name as written. To accept aliases like `javascript` too, look up `[realName(name)]`, also exported from the main entry.
 
 For full tree-shaking, `tokenizeWith` takes every language from the caller, the sub-languages too (`html` uses `css` and `js`, `js` uses `jsdoc`, `todo` and `regex`). A missing one is left without inner highlighting, and an alias needs its own key (`javascript: js`):
 
@@ -227,7 +227,7 @@ Give a language name and the main entry loads its grammar, so its functions are 
 | | `highlightHTML(src, lang, opt?)` | Highlight a string, resolves to an HTML string |
 | | `highlightANSI(src, lang, theme)` | Highlight a string, resolves to an ANSI string for terminals |
 | | `tokenize(src, lang, onToken)` | Loader-based tokenizer, calls `onToken(text, type)` |
-| | `setLoader(loader)` / `defaultLoader` | Replace or compose how language names are resolved |
+| | `setLoader(loader)` / `defaultLoader` / `realName(name)` | Replace or compose how language names are resolved |
 | [`.../detect`](src/detect.js) | `detectLanguage(code)` | Guess the language, `'plain'` when unsure |
 | [`.../tokenize`](src/tokenize.js) | `tokenizeWith(src, lang, onToken, opt?)`, `tokenizer` | Synchronous tokenizer (and its generator), languages given by the caller |
 | [`.../languages`](src/languages/) | one named export per language | Grammars, import only what you need |

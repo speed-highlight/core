@@ -47,16 +47,20 @@
 import aliases from './aliases.js';
 import { tokenizer } from './tokenize.js';
 
-/** The file name of a language, from an `@alias` or a name in any case */
-const realName = (/** @type {string} */ name) => aliases[name = name.toLowerCase()] ?? name;
+/**
+ * The bundled language a name or an alias stands for, in any case
+ *
+ * @param {string} name The name as written, e.g. `JavaScript`
+ * @returns {string} The name of its file, e.g. `js`
+ */
+export const realName = name => aliases[name = name.toLowerCase()] ?? name;
 
 /**
- * Loader of the bundled languages, can be called by a custom loader as its
- * fallback. An alias gives nothing: the loader is then asked for the real name
+ * Loader of the bundled languages, can be called by a custom loader as its fallback
  *
  * @type {ShjLanguageLoader}
  */
-export const defaultLoader = name => name == realName(name) ? import(`./languages/${name}.js`) : undefined;
+export const defaultLoader = name => import(`./languages/${realName(name)}.js`);
 
 let loader = defaultLoader;
 
@@ -104,7 +108,7 @@ export async function tokenize(src, lang, onToken) {
 		try {
 			// the loader is only called on cache misses, import() can throw
 			// synchronously when bundled so it cannot be a catch on the promise
-			data = /** @type {{ default?: ShjLanguageData, sub?: ShjGrammar }|undefined} */ (await (cache[name] ??= loader(name) ?? loader(realName(name))));
+			data = /** @type {{ default?: ShjLanguageData, sub?: ShjGrammar }|undefined} */ (await (cache[name] ??= loader(name)));
 		}
 		catch {}
 		res = it.next(/** @type {ShjLanguageData|undefined} */ (data?.default ?? data));
