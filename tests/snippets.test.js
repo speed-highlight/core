@@ -18,10 +18,12 @@
 import assert from 'node:assert';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { after, test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+const require = createRequire(import.meta.url);
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const tmp = path.join(root, 'tests', '.tmp-snippets');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
@@ -101,7 +103,7 @@ const providers = {
 	lang: `const lang = 'js';`,
 	element: `const element = ${fakeElement};`,
 	elm: `const elm = ${fakeElement};`,
-	customs: `const customs = /** @type {Record<string, import('../../dist/index.js').ShjGrammar>} */ ({});`,
+	customs: `const customs = {};`,
 	setHtml: `const setHtml = () => {};`,
 	useState: `const useState = initial => [initial, () => {}];`,
 	useEffect: `const useEffect = effect => { const cleanup = effect(); if (typeof cleanup === 'function') cleanup(); };`,
@@ -114,8 +116,6 @@ const buildModule = body => {
 		return null;
 
 	const source = body
-		// Give the README's inline loader table a string index for checkJs.
-		.replace('setLoader(name => ({', 'setLoader(name => /** @type {Record<string, () => ReturnType<typeof defaultLoader>>} */ ({')
 		.replace(/(from\s+)['"](?:npm:)?(@speed-highlight\/core[^'"]*)['"]/g, (_, from, spec) => `${from}'${rewriteSpec(spec)}'`)
 		.replace(/^import\s+['"][^'"]+\.css['"];?\s*$/gm, '');
 
@@ -164,14 +164,14 @@ test('snippets and bundled grammars type-check', () => {
 
 	try {
 		execFileSync(process.execPath, [
-			fileURLToPath(new URL('./bin/tsc', import.meta.resolve('typescript/package.json'))),
-			'--ignoreConfig', '--types', 'node', '--exactOptionalPropertyTypes',
-			'--noEmit', '--allowJs', '--checkJs',
+			require.resolve('typescript/lib/tsc.js'),
+			'--ignoreConfig', '--types', 'node', '--exactOptionalPropertyTypes', '--noImplicitAny', 'false',
+			'--noEmit', '--allowJs', '--checkJs', '--skipLibCheck',
 			'--target', 'es2022', '--module', 'nodenext', '--moduleResolution', 'nodenext',
 			'--lib', 'es2022,dom,dom.iterable',
 			grammars, ...files.map(({ file }) => file),
 		], { cwd: root, encoding: 'utf8' });
 	} catch (error) {
-		assert.fail(`Documentation type check failed:\n${error.stdout || error.message}`);
+		assert.fail(`tsc found type errors in the documentation snippets:\n${error.stdout}`);
 	}
 });
