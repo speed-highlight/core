@@ -160,7 +160,9 @@ setLoader(name => ({
 })[name]?.());
 ```
 
-For full tree-shaking, `tokenizeWith` takes every language from the caller, the sub-languages too (`html` uses `css` and `js`, `js` uses `jsdoc`, `todo` and `regex`). A missing one is left without inner highlighting:
+The loader is asked for the name as written, then for the real name of an alias: here `javascript` loads `js` too.
+
+For full tree-shaking, `tokenizeWith` takes every language from the caller, the sub-languages too (`html` uses `css` and `js`, `js` uses `jsdoc`, `todo` and `regex`). A missing one is left without inner highlighting, and an alias needs its own key (`javascript: js`):
 
 ```js
 import { tokenizeWith } from '@speed-highlight/core/tokenize';
@@ -232,7 +234,7 @@ Give a language name and the main entry loads its grammar, so its functions are 
 | [`.../themes/*.css`](src/themes/) | | Web themes |
 | [`.../themes/*.js`](src/themes/) | | Terminal themes, plus `termcolor.js` helpers |
 
-- `lang`: a name (`'js'`, or an alias like `'javascript'` in any case; a custom loader and `tokenizeWith` get the name as written) or a grammar object.
+- `lang`: a name (`'js'`, or an alias like `'javascript'` in any case; `tokenizeWith` only knows the names of its `languages`) or a grammar object.
 - `opt`: `{ block?: boolean, showLineNumbers?: boolean }`. Line numbers are opt-in. `block` defaults to `true`; `highlightElement` and `highlightAll` read it from the element instead (`code` is inline, anything else a block).
 
 ## Languages
