@@ -6,7 +6,7 @@
  * are refreshed by hand from a quiet one (named in the output header).
  *
  * This file only orchestrates and formats. Every library is measured by
- * scripts/benchmark-runner.js in a process of its own, which is where the
+ * benchmarks/benchmark-runner.js in a process of its own, which is where the
  * corpus, the library adapters and the timing methodology live.
  *
  * Running each library in a fresh process means its cold start is genuinely
@@ -30,7 +30,7 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 import { LIBRARIES, SIZE_BUCKETS, TRIALS, bucketLabel, corpus } from './benchmark-runner.js';
-import { readReadme, replaceMarkedSection, writeReadme } from './readme.js';
+import { readReadme, replaceMarkedSection, writeReadme } from '../scripts/readme.js';
 
 const runnerPath = path.join(path.dirname(fileURLToPath(import.meta.url)), 'benchmark-runner.js');
 const names = Object.keys(LIBRARIES);
