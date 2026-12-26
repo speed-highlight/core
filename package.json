@@ -78,7 +78,7 @@
     "esbuild": "^0.28.2",
     "lightningcss-cli": "^1.33.0",
     "semantic-release": "^26.0.3",
-    "typescript": "^7.1.2"
+    "typescript": "^6.0.3"
   },
   "release": {
     "branches": [
