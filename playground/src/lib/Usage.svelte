@@ -95,10 +95,10 @@
 		{/if}
 
 		{#each files as file (file.name)}
-			{@const lineCount = file.source.split('\n').length}
+			{const lineCount = $derived(file.source.split('\n').length)}
 			<!-- a short file shows whole, folding away a couple of lines is not worth a click -->
-			{@const collapsible = lineCount > 14}
-			{@const open = expanded[file.name]}
+			{const collapsible = $derived(lineCount > 14)}
+			{const open = $derived(expanded[file.name])}
 			{@render header(file.icon, file.name, file.source)}
 			<div class="relative">
 				<div class={collapsible && !open ? 'max-h-60 overflow-hidden' : ''}>
