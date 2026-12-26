@@ -6,19 +6,19 @@
     "test": "node --test"
   },
   "devDependencies": {
-    "@angular/common": "^22.2.1",
-    "@angular/compiler": "^22.2.1",
-    "@angular/compiler-cli": "^22.2.1",
-    "@angular/core": "^22.2.1",
-    "@angular/platform-browser": "^22.2.1",
+    "@angular/common": "^22.3.4",
+    "@angular/compiler": "^22.3.4",
+    "@angular/compiler-cli": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
     "@happy-dom/global-registrator": "^21.0.4",
     "@speed-highlight/core": "file:../..",
     "esbuild": "^0.28.2",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "rxjs": "^7.8.2",
-    "svelte": "^5.57.1",
+    "svelte": "^5.63.0",
     "typescript": "^6.0.3",
-    "vue": "^3.5.43"
+    "vue": "^3.5.48"
   }
 }

@@ -71,15 +71,16 @@ export function setLoader(newLoader) {
 
 const cache = /** @type {Object<string, ReturnType<ShjLanguageLoader>>} */ ({}),
 	sanitize = (str = '') =>
-		str.replaceAll('&', '&#38;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'),
-	/**
-	 * Create a HTML element with the right token styling
-	 *
-	 * @param {string} str The content (need to be sanitized)
-	 * @param {ShjToken} [token] The type of token
-	 * @returns A HTML string
-	 */
-	toSpan = (str, token) => token ? `<span class="shj-syn-${token}">${str}</span>` : str;
+		str.replaceAll('&', '&#38;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+
+/**
+ * Create a HTML element with the right token styling
+ *
+ * @param {string} str The content (need to be sanitized)
+ * @param {ShjToken} [token] The type of token
+ * @returns A HTML string
+ */
+const toSpan = (str, token) => token ? `<span class="shj-syn-${token}">${str}</span>` : str;
 
 /**
  * Find the tokens in the given code and call the given callback,

@@ -121,11 +121,11 @@ export type ShjOptions = {
      * and header wrapper, rather than inline. `highlightElement` defaults it from
      * the element instead: a `code` element is inline, anything else is a block
      */
-    block?: boolean;
+    block?: boolean | undefined;
     /**
      * Indicates whether to number the
      * lines, in a gutter laid out inside the block
      */
-    showLineNumbers?: boolean;
+    showLineNumbers?: boolean | undefined;
 };
 //# sourceMappingURL=index.d.ts.map
