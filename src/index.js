@@ -154,6 +154,15 @@ export async function highlightAll(opt) {
 }
 
 /**
+ * Show the control characters as `␛` or `␍` instead of letting the code
+ * retitle, clear or rewrite the terminal. DEL and the 8-bit ones become `�`
+ *
+ * @param {string} str
+ */
+const showControls = str => str.replace(/[\0-\b\v-\x1f\x7f-\x9f]/g, c =>
+	c < ' ' ? String.fromCharCode(0x2400 + c.charCodeAt()) : '\ufffd');
+
+/**
  * Highlight a string passed as argument and return a string that can directly
  * be printed in a terminal, bundled languages are loaded on first use
  *
@@ -165,11 +174,10 @@ export async function highlightAll(opt) {
 export async function highlightANSI(src, lang, theme) {
 	let res = '';
 
-	// show control characters (␛, ␍...) instead of letting them retitle or clear the terminal
-	src = src.replace(/\r\n/g, '\n')
-		.replace(/[\0-\b\v-\x1f]/g, c => String.fromCharCode(0x2400 + c.charCodeAt(0)))
-		.replace(/[\x7f-\x9f]/g, '\ufffd');
-	await tokenize(src, lang, (str, token) => res += token ? `${theme[token] ?? ''}${str}\x1b[0m` : str);
+	await tokenize(src.replaceAll('\r\n', '\n'), lang, (str, token) => {
+		str = showControls(str);
+		res += token ? `${theme[token] ?? ''}${str}\x1b[0m` : str;
+	});
 
 	return res;
 }

@@ -80,6 +80,8 @@ test('a language that is not given is emitted as plain text', () => {
 test('the terminal output shows the control characters of the code', async () => {
 	deepStrictEqual(await highlightANSI('a\x1b]0;title\x07\x1b[2Jb\r\n\tc\f\x7f\x9b', 'plain', {}), 'a␛]0;title␇␛[2Jb\n\tc␌\ufffd\ufffd');
 	deepStrictEqual(await highlightANSI('a\rb\r\nc', 'plain', {}), 'a␍b\nc');
+	// a lone CR ends a js comment, what follows runs and must not look commented out
+	deepStrictEqual(await highlightANSI('// a\rb()', 'js', { cmnt: '<', func: '>' }), '<// a\x1b[0m␍>b\x1b[0m()');
 });
 
 test('html takes the attribute names framework templates write', () => {
