@@ -1,6 +1,6 @@
 /**
  * @name Bash
- * @alias sh, shell
+ * @alias sh, shell, zsh
  */
 
 /** @type {import('../index.js').ShjRule} */

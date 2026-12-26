@@ -1,6 +1,6 @@
 /**
  * @name TypeScript
- * @alias typescript
+ * @alias typescript, tsx, mts, cts
  * @support js syntax, ts keyword, types
  */
 

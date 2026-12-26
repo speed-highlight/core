@@ -1,5 +1,6 @@
 /**
  * @name XML
+ * @alias svg
  */
 
 let

@@ -1,8 +1,14 @@
 /**
  * @name JSON
+ * @alias jsonc, json5
  * @support string, number, bool, ...
  */
 export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
+	{
+		// of jsonc and json5
+		type: 'cmnt',
+		match: /\/\/.*|\/\*[^]*?(\*\/|$)/g
+	},
 	{
 		type: 'var',
 		match: /(("|')((?!\2)[^\r\n\\]|\\[^])*\2|[a-zA-Z]\w*)(?=\s*:)/g

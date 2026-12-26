@@ -1,9 +1,20 @@
 // generated from the @alias tags of src/languages by scripts/generate-aliases.js
 export default /** @type {Record<string, string>} */ ({
+	"assembly": "asm",
 	"sh": "bash",
 	"shell": "bash",
+	"zsh": "bash",
+	"brainfuck": "bf",
+	"patch": "diff",
 	"dockerfile": "docker",
+	"golang": "go",
+	"htm": "html",
 	"javascript": "js",
+	"jsx": "js",
+	"mjs": "js",
+	"cjs": "js",
+	"jsonc": "json",
+	"json5": "json",
 	"makefile": "make",
 	"markdown": "md",
 	"perl": "pl",
@@ -13,5 +24,9 @@ export default /** @type {Record<string, string>} */ ({
 	"python": "py",
 	"rust": "rs",
 	"typescript": "ts",
+	"tsx": "ts",
+	"mts": "ts",
+	"cts": "ts",
+	"svg": "xml",
 	"yml": "yaml"
 });

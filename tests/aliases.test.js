@@ -23,3 +23,8 @@ test('a custom set answers to the aliases of its languages', async () => {
 	match(await highlightHTML('def a(): pass', 'python'), /kwd">def/);
 	setLoader(defaultLoader);
 });
+
+test('jsonc and json5 comments are comments', async () => {
+	strictEqual(await highlightHTML('// 1 true', 'jsonc', { block: false }), '<span class="shj-syn-cmnt">// 1 true</span>');
+	match(await highlightHTML('{ "url": "http://a" /* 1 */ }', 'json5'), /str">"http:\/\/a"<.*cmnt">\/\* 1 \*\/</);
+});
