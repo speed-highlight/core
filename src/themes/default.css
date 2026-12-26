@@ -15,8 +15,6 @@
 	box-sizing: border-box;
 	max-width: min(100%, 100vw)
 }
-/* a code element rendered as a block lays out as one */
-.shj-block {display: block}
 .shj-inline {
 	margin: 0;
 	padding: .1em .3em;

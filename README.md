@@ -122,10 +122,10 @@ Markdown renderers such as marked and markdown-it output each code block as `<pr
 ```js
 import { highlightElement } from '@speed-highlight/core';
 
-for (const code of document.querySelectorAll('pre > code[class*="language-"]')) {
-	const lang = code.className.match(/language-(\S+)/)?.[1];
+for (const pre of document.querySelectorAll('pre')) {
+	const lang = pre.querySelector('code')?.className.match(/language-(\S+)/)?.[1];
 	// skip the blocks another tool draws
-	if (lang !== 'mermaid') highlightElement(code, lang, { block: true });
+	if (lang && lang !== 'mermaid') highlightElement(pre, lang);
 }
 ```
 
@@ -232,7 +232,7 @@ Give a language name and the main entry loads its grammar, so its functions are 
 | [`.../themes/*.css`](src/themes/) | | Web themes |
 | [`.../themes/*.js`](src/themes/) | | Terminal themes, plus `termcolor.js` helpers |
 
-- `lang`: a name (`'js'`, or an alias like `'javascript'` in any case, except in `tokenizeWith`, which takes the names of its `languages`) or a grammar object.
+- `lang`: a name (`'js'`, or an alias like `'javascript'` in any case; a custom loader and `tokenizeWith` get the name as written) or a grammar object.
 - `opt`: `{ block?: boolean, showLineNumbers?: boolean }`. Line numbers are opt-in. `block` defaults to `true`; `highlightElement` and `highlightAll` read it from the element instead (`code` is inline, anything else a block).
 
 ## Languages
