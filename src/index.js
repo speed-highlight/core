@@ -161,7 +161,7 @@ export async function highlightAll(opt) {
  * @param {string} str
  */
 const showControls = str => str.replace(/[\0-\b\v-\x1f\x7f-\x9f]/g, c =>
-	c < ' ' ? String.fromCharCode(0x2400 + c.charCodeAt()) : '\ufffd');
+	c < ' ' ? String.fromCharCode(0x2400 + c.charCodeAt(0)) : '\ufffd');
 
 /**
  * Highlight a string passed as argument and return a string that can directly
