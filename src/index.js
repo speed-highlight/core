@@ -175,7 +175,7 @@ const showControls = str => str.replace(/[\0-\b\v-\x1f\x7f-\x9f]/g, c =>
 export async function highlightANSI(src, lang, theme) {
 	let res = '';
 
-	await tokenize(src.replaceAll('\r\n', '\n'), lang, (str, token) => {
+	await tokenize(src.replace(/\r\n/g, '\n'), lang, (str, token) => {
 		str = showControls(str);
 		res += token ? `${theme[token] ?? ''}${str}\x1b[0m` : str;
 	});
