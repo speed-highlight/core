@@ -19,15 +19,15 @@ declare const _default: ({
     sub?: undefined;
     expand?: undefined;
 } | {
-    type: "num";
+    type: "var";
     match: RegExp;
     sub?: undefined;
     expand?: undefined;
 } | {
-    expand: "num";
-    match?: undefined;
-    type?: undefined;
+    type: "num";
+    match: RegExp;
     sub?: undefined;
+    expand?: undefined;
 } | {
     type: "bool";
     match: RegExp;
@@ -35,11 +35,6 @@ declare const _default: ({
     expand?: undefined;
 } | {
     type: "oper";
-    match: RegExp;
-    sub?: undefined;
-    expand?: undefined;
-} | {
-    type: "var";
     match: RegExp;
     sub?: undefined;
     expand?: undefined;

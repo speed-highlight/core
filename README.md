@@ -255,7 +255,7 @@ Give a language name and the main entry loads its grammar, so its functions are 
 | Rust | `shj-lang-rs` |  | ✅ | [`414 B`](src/languages/rs.js) |
 | SQL | `shj-lang-sql` | number, string, function, ... | ✅ | [`1.7 kB`](src/languages/sql.js) |
 | TODO | `shj-lang-todo` |  | ❌ | [`185 B`](src/languages/todo.js) |
-| TOML | `shj-lang-toml` | comment, table, string, bool, variable | ❌ | [`236 B`](src/languages/toml.js) |
+| TOML | `shj-lang-toml` | comment, table, string, bool, variable | ❌ | [`237 B`](src/languages/toml.js) |
 | TypeScript | `shj-lang-ts` | js syntax, ts keyword, types | ✅ | [`922 B`](src/languages/ts.js) |
 | URI | `shj-lang-uri` |  | ✅ | [`176 B`](src/languages/uri.js) |
 | XML | `shj-lang-xml` |  | ✅ | [`530 B`](src/languages/xml.js) |
