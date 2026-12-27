@@ -43,7 +43,7 @@ for (let file of files)
 		// language that is not in index.js and is read as plain text
 		ok(file.lang in languages);
 		strictEqual(runs.map(([, str]) => str).join(''), file.src);
-		if (process.env.UPDATE)
+		if (process.env.UPDATE === '1')
 			writeFileSync(snapshot, got);
 		strictEqual(got, readFileSync(snapshot, 'utf8'));
 	});

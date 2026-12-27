@@ -1,6 +1,3 @@
-kwd	"#include "
-str	"<stdio.h>"
-.	"\n"
 kwd	"int"
 .	" "
 func	"main"
