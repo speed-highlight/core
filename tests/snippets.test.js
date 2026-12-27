@@ -43,7 +43,7 @@ test('package import paths in code blocks resolve against the exports map', () =
 
 	const specifiers = codeBlocks
 		.flatMap(({ body }) => [...body.matchAll(/(?:from\s+|import\s*\(\s*|require\s*\(\s*|^\s*import\s+)['"]([^'"]+)['"]/gm)])
-		.map(match => match[1])
+		.map(match => match[1].replace(/^npm:/, ''))
 		.filter(spec => spec === pkg.name || spec.startsWith(`${pkg.name}/`));
 	assert.ok(specifiers.length > 0, 'expected the README to contain package imports');
 
@@ -116,7 +116,7 @@ const buildModule = body => {
 		return null;
 
 	const source = body
-		.replace(/(from\s+)['"](@speed-highlight\/core[^'"]*)['"]/g, (_, from, spec) => `${from}'${rewriteSpec(spec)}'`)
+		.replace(/(from\s+)['"](?:npm:)?(@speed-highlight\/core[^'"]*)['"]/g, (_, from, spec) => `${from}'${rewriteSpec(spec)}'`)
 		.replace(/^import\s+['"][^'"]+\.css['"];?\s*$/gm, '');
 
 	const bound = new Set();
@@ -153,14 +153,23 @@ for (const { name, file, module } of files) {
 	test(`${name} runs without errors (${path.basename(file)})`, () => import(pathToFileURL(file).href));
 }
 
-test('snippets have no type errors', () => {
+test('snippets and bundled grammars type-check', () => {
+	const grammars = path.join(tmp, 'grammars.mts');
+	fs.writeFileSync(grammars, `
+		import { highlightHTML } from '@speed-highlight/core';
+		import * as languages from '@speed-highlight/core/languages';
+		for (const grammar of Object.values(languages))
+			highlightHTML('example', grammar);
+	`);
+
 	try {
 		execFileSync(process.execPath, [
 			require.resolve('typescript/lib/tsc.js'),
+			'--ignoreConfig', '--types', 'node', '--exactOptionalPropertyTypes', '--noImplicitAny', 'false',
 			'--noEmit', '--allowJs', '--checkJs', '--skipLibCheck',
 			'--target', 'es2022', '--module', 'nodenext', '--moduleResolution', 'nodenext',
 			'--lib', 'es2022,dom,dom.iterable',
-			...files.map(({ file }) => file),
+			grammars, ...files.map(({ file }) => file),
 		], { cwd: root, encoding: 'utf8' });
 	} catch (error) {
 		assert.fail(`tsc found type errors in the documentation snippets:\n${error.stdout}`);

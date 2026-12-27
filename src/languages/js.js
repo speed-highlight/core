@@ -26,10 +26,12 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 		sub: [
 			{
 				match: new class {
+					constructor() { this.lastIndex = 0; }
+					/** @param {string} str */
 					exec(str) {
 						let i = this.lastIndex,
 							j,
-							f = _ => {
+							f = () => {
 								while (++i < str.length - 2)
 									if (str[i] == '{') f();
 									else if (str[i] == '}') return;
@@ -37,7 +39,7 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 						for (; i < str.length; ++i)
 							if (str[i - 1] != '\\' && str[i] == '$' && str[i + 1] == '{') {
 								j = i++;
-								f(i);
+								f();
 								this.lastIndex = i + 1;
 								return { index: j, 0: str.slice(j, i + 1) };
 							}

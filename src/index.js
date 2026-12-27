@@ -70,15 +70,16 @@ export function setLoader(newLoader) {
 
 const cache = /** @type {Object<string, ReturnType<ShjLanguageLoader>>} */ ({}),
 	sanitize = (str = '') =>
-		str.replaceAll('&', '&#38;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'),
-	/**
-	 * Create a HTML element with the right token styling
-	 *
-	 * @param {string} str The content (need to be sanitized)
-	 * @param {ShjToken} [token] The type of token
-	 * @returns A HTML string
-	 */
-	toSpan = (str, token) => token ? `<span class="shj-syn-${token}">${str}</span>` : str;
+		str.replaceAll('&', '&#38;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+
+/**
+ * Create a HTML element with the right token styling
+ *
+ * @param {string} str The content (need to be sanitized)
+ * @param {ShjToken} [token] The type of token
+ * @returns A HTML string
+ */
+const toSpan = (str, token) => token ? `<span class="shj-syn-${token}">${str}</span>` : str;
 
 /**
  * Find the tokens in the given code and call the given callback,
@@ -154,6 +155,15 @@ export async function highlightAll(opt) {
 }
 
 /**
+ * Show the control characters as `␛` or `␍` instead of letting the code
+ * retitle, clear or rewrite the terminal. DEL and the 8-bit ones become `�`
+ *
+ * @param {string} str
+ */
+const showControls = str => str.replace(/[\0-\b\v-\x1f\x7f-\x9f]/g, c =>
+	c < ' ' ? String.fromCharCode(0x2400 + c.charCodeAt(0)) : '\ufffd');
+
+/**
  * Highlight a string passed as argument and return a string that can directly
  * be printed in a terminal, bundled languages are loaded on first use
  *
@@ -165,7 +175,10 @@ export async function highlightAll(opt) {
 export async function highlightANSI(src, lang, theme) {
 	let res = '';
 
-	await tokenize(src, lang, (str, token) => res += token ? `${theme[token] ?? ''}${str}\x1b[0m` : str);
+	await tokenize(src.replace(/\r\n/g, '\n'), lang, (str, token) => {
+		str = showControls(str);
+		res += token ? `${theme[token] ?? ''}${str}\x1b[0m` : str;
+	});
 
 	return res;
 }

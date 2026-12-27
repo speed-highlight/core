@@ -18,11 +18,11 @@ declare const _default: ({
     type: "str";
     sub: {
         match: {
-            exec(str: any): {
+            lastIndex: number;
+            exec(str: string): {
                 index: number;
-                0: any;
-            };
-            lastIndex: any;
+                0: string;
+            } | null;
         };
         sub: ({
             type: "kwd";
