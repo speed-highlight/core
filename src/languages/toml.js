@@ -21,10 +21,8 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	},
 	{
 		type: 'num',
-		match: /\b(inf|nan)\b|\d[\d:ZT.-]*/g
-	},
-	{
-		expand: 'num'
+		// a date or a number, in any base
+		match: /\b(inf\b|nan\b|\d[\w:.+-]*)/g
 	},
 	{
 		type: 'bool',

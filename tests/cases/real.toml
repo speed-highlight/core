@@ -1,3 +1,7 @@
 port = 8080
 [tool.a-b]
 key-with-dash = "a = b"
+max = 1_000
+mask = 0xff
+small = 1e-5
+at = 1979-05-27T07:32:00Z
