@@ -19,3 +19,7 @@ let b;
 ````
 
 After the blocks **bold** and `code`
+5 * 3 * 2, a*b*c, 2 < 3 and \*not\* [x] [y][z]
+**a *b* c** `` a`b `` ~~c~~
+```js
+never = closed

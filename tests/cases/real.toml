@@ -8,3 +8,7 @@ at = 1979-05-27T07:32:00Z
 big = 5e+22
 none = nan
 zone = 1979-05-27T07:32:00+01:00
+3rd-party = -1e+3
+information = [ inf, truely, 'a\' ] # end
+'''never closed
+a = 1

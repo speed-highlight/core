@@ -53,7 +53,7 @@ test('every snapshot has its file', () => {
 });
 
 // the rules that a function returns are not seen
-test('every rule colors something in a file', () => {
+test('without any of the rules, the colors of a file change', () => {
 	let all = () => files.map(file => JSON.stringify(colors(file))),
 		before = all(),
 		seen = new Set(),
@@ -61,15 +61,16 @@ test('every rule colors something in a file', () => {
 		walk = (rules, lang) => {
 			if (!Array.isArray(rules))
 				return;
-			for (let [i, rule] of rules.entries()) {
+			for (let rule of rules) {
 				if (seen.has(rule))
 					continue;
 				seen.add(rule);
-				// without the rule, a snapshot must change
-				rules[i] = { match: /(?!)/g };
+				let { expand, match } = rule;
+				// changed in place, a language can use the rules of another one
+				Object.assign(rule, { expand: undefined, match: /(?!)/g });
 				if (all().every((run, i) => run === before[i]))
-					unused.push(`${lang}: ${rule.expand ?? rule.match}`);
-				rules[i] = rule;
+					unused.push(`${lang}: ${expand ?? match}`);
+				Object.assign(rule, { expand, match });
 				walk(rule.sub, lang);
 			}
 		};

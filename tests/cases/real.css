@@ -6,3 +6,5 @@
 	}
 }
 .before\:content-\[\'\'\] { content: "};" }
+a::before, b:not(.c) > d + e ~ f { orders: android; width: -1.5e3px; top: 50%; e: url( a.png ) !important }
+/* never closed { a: b

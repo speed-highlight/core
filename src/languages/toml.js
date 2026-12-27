@@ -20,6 +20,10 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 		match: /^\[.+\]\s*$/gm
 	},
 	{
+		type: 'var',
+		match: /[\w-]+(?=\s*=)/g
+	},
+	{
 		type: 'num',
 		// a date or a number, in any base
 		match: /\b(inf\b|nan\b|\d[\w:.+-]*)/g
@@ -31,9 +35,5 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	{
 		type: 'oper',
 		match: /[+,.=-]/g
-	},
-	{
-		type: 'var',
-		match: /[\w-]+(?=\s*=)/g
 	}
 ]);

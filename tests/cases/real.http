@@ -3,3 +3,4 @@ Host: example.com
 Content-Type: application/json
 
 { "a": 1 }
+GETTER HTTP/1.1x
