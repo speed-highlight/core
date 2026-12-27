@@ -1,0 +1,2 @@
+user is null, retry: true
+java.lang.NullPointerException: not found

@@ -1,0 +1,8 @@
+kwd	"my"
+.	" $tb "
+oper	"="
+.	" Test"
+oper	"->"
+.	"builder;\n$tb"
+oper	"->"
+.	"BAIL_OUT($reason);\n"
