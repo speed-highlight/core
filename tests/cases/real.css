@@ -1,0 +1,10 @@
+@import url("a.css") screen;
+@media screen and (-ms-high-contrast: active) {
+	.a:hover, #b > li::before {
+		-webkit-box-shadow: 0 1px 2px #0003;
+		grid-template-columns: repeat(auto-fit, minmax(10px, 1fr)); /* a; b{ */
+	}
+}
+.before\:content-\[\'\'\] { content: "};" }
+a::before, b:not(.c) > d + e ~ f { orders: android; width: -1.5e3px; top: 50%; e: url( a.png ) !important }
+/* never closed { a: b

@@ -1,0 +1,7 @@
+run: cargo clippy -- -Dclippy::all
+key-with-dash: "text: not a key"
+a: Yesterday No Nope
+text: |
+  first line
+
+  key: not a key
