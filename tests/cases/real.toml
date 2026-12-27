@@ -1,0 +1,15 @@
+[tool.a-b]
+key-with-dash = "a = b"
+max = 1_000
+mask = 0xff
+small = 1e-5
+at = 1979-05-27T07:32:00Z
+big = 5e+22
+none = nan
+zone = 1979-05-27T07:32:00+01:00
+3rd-party = -1e+3
+md-5.workspace = true
+3rd.name = { 1.2 = 3, a . b.c=4 }
+information = [ inf, truely, 'a\' ] # end
+'''never closed
+a = 1

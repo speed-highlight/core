@@ -20,11 +20,13 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 		match: /^\[.+\]\s*$/gm
 	},
 	{
-		type: 'num',
-		match: /\b(inf|nan)\b|\d[\d:ZT.-]*/g
+		type: 'var',
+		match: /(?<![\w.-])[\w.-]+(?=\s*=)/g
 	},
 	{
-		expand: 'num'
+		type: 'num',
+		// a date or a number, in any base
+		match: /\b(inf\b|nan\b|\d[\w:.+-]*)/g
 	},
 	{
 		type: 'bool',
@@ -33,9 +35,5 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	{
 		type: 'oper',
 		match: /[+,.=-]/g
-	},
-	{
-		type: 'var',
-		match: /[\w-]+(?=\s*=)/g
 	}
 ]);
