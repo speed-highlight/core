@@ -1,20 +1,24 @@
 /**
- * The colors of every language, compared with a snapshot. The files of
- * `cases` hold what broke once, or what no example shows. Run
- * `UPDATE=1 npm test` when a change is wanted, its diff shows what it does.
+ * The colors of every language, compared with a snapshot. The files of `cases`
+ * hold what is easy to break, or what no example shows. A snapshot is what the
+ * colors are, not always what they should be: when a change is wanted, run
+ * `UPDATE=1 npm test` and read the diff.
  */
 
-import { deepStrictEqual, strictEqual } from 'node:assert';
+import { deepStrictEqual, ok, strictEqual } from 'node:assert';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { test } from 'node:test';
 import * as grammars from '../src/languages/index.js';
 import { tokenizeWith } from '../src/tokenize.js';
 
 let languages = Object.fromEntries(Object.entries(grammars).map(([name, grammar]) => [name.replace('Md', '-md'), grammar])),
+	snapshots = new URL('./snapshots/', import.meta.url),
+	// without the .DS_Store of macOS
+	list = url => readdirSync(url).filter(file => file[0] !== '.'),
 	files = ['../examples/languages/', './cases/'].flatMap(folder => {
 		let url = new URL(folder, import.meta.url);
 
-		return readdirSync(url).map(file => ({ file, lang: file.slice(file.indexOf('.') + 1), src: readFileSync(new URL(file, url), 'utf8') }));
+		return list(url).map(file => ({ file, lang: file.slice(file.indexOf('.') + 1), src: readFileSync(new URL(file, url), 'utf8') }));
 	}),
 	/** One line for each run of a color, `.` is no color */
 	colors = ({ src, lang }) => {
@@ -31,17 +35,24 @@ let languages = Object.fromEntries(Object.entries(grammars).map(([name, grammar]
 
 for (let file of files)
 	test(`${file.file} keeps its colors`, () => {
-		let snapshot = new URL(`./snapshots/${file.file}.txt`, import.meta.url),
+		let snapshot = new URL(`${file.file}.txt`, snapshots),
 			runs = colors(file),
 			got = runs.map(([type, str]) => `${type}\t${JSON.stringify(str)}\n`).join('');
 
-		// checked before UPDATE, so that it can never accept lost text
+		// checked before UPDATE, so that it can never accept lost text, or a
+		// language that is not in index.js and is read as plain text
+		ok(file.lang in languages);
 		strictEqual(runs.map(([, str]) => str).join(''), file.src);
 		if (process.env.UPDATE)
 			writeFileSync(snapshot, got);
 		strictEqual(got, readFileSync(snapshot, 'utf8'));
 	});
 
+test('every snapshot has its file', () => {
+	deepStrictEqual(list(snapshots).sort(), files.map(({ file }) => `${file}.txt`).sort());
+});
+
+// the rules that a function returns are not seen
 test('every rule colors something in a file', () => {
 	let all = () => files.map(file => JSON.stringify(colors(file))),
 		before = all(),
