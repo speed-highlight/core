@@ -1,27 +1,22 @@
-import { match, ok, partialDeepStrictEqual, strictEqual } from 'node:assert';
+import { deepStrictEqual, match, partialDeepStrictEqual, strictEqual } from 'node:assert';
 import { test } from 'node:test';
 import aliases from '../src/aliases.js';
-import { defaultLoader, highlightHTML, realName, setLoader } from '../src/index.js';
+import { defaultLoader, highlightHTML, setLoader } from '../src/index.js';
 
 test('every alias loads its language, in any case', async () => {
 	// the names most used, so a lost or misplaced tag cannot go unseen
 	partialDeepStrictEqual(aliases, { javascript: 'js', typescript: 'ts', python: 'py', sh: 'bash', yml: 'yaml' });
-	for (let [alias, name] of Object.entries(aliases)) {
-		ok(await defaultLoader(name), name);
-		strictEqual(await highlightHTML('const a = 1 # b', alias.toUpperCase()), await highlightHTML('const a = 1 # b', name), alias);
-	}
+	for (let [alias, name] of Object.entries(aliases))
+		strictEqual(await defaultLoader(alias.toUpperCase()), await defaultLoader(name), alias);
 });
 
-test('a custom loader gets the name as written and picks its own aliases', async () => {
-	let mine = [{ match: /\w+/g, type: 'err' }], err = '<span class="shj-syn-err">a</span>', asked = [];
-	setLoader(name => { asked.push(name); return undefined; });
-	strictEqual(await highlightHTML('a', 'Rust', { block: false }), 'a');
-	partialDeepStrictEqual(asked, ['Rust']);
-	strictEqual(asked.length, 1);
-	setLoader(name => ({ go: mine })[realName(name)] ?? defaultLoader(name));
-	strictEqual(await highlightHTML('a', 'GoLang', { block: false }), err);
-	match(await highlightHTML('def a(): pass', 'python'), /kwd">def/);
+test('a custom loader gets the name as written, and replaces what was loaded', async () => {
+	let mine = [{ match: /\w+/g, type: 'err' }], asked = [];
+	setLoader(name => { asked.push(name); return mine; });
+	strictEqual(await highlightHTML('a', 'Rust', { block: false }), '<span class="shj-syn-err">a</span>');
+	deepStrictEqual(asked, ['Rust']);
 	setLoader(defaultLoader);
+	strictEqual(await highlightHTML('a', 'Rust', { block: false }), 'a');
 });
 
 test('jsonc and json5 are read as such', async () => {

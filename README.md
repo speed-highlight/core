@@ -145,7 +145,7 @@ await highlightElement(element, detectLanguage(code));
 
 ### Control loading and bundling
 
-Languages load on first use through a loader. `setLoader` replaces it, to add languages or limit what the bundler includes; an unknown name renders as plain text:
+Languages load on first use through a loader. `setLoader` replaces it, to add languages or allow only some; an unknown name renders as plain text:
 
 ```js
 import { setLoader, defaultLoader } from '@speed-highlight/core';
@@ -153,14 +153,14 @@ import { setLoader, defaultLoader } from '@speed-highlight/core';
 // add custom languages on top of the bundled ones
 setLoader(name => customs[name] ?? defaultLoader(name));
 
-// or allow only the languages your bundler can code-split
+// or allow only these languages
 setLoader(name => ({
 	js: () => import('@speed-highlight/core/languages/js.js'),
 	css: () => import('@speed-highlight/core/languages/css.js'),
 })[name]?.());
 ```
 
-The loader gets the name as written. To accept aliases like `javascript` too, look up `[realName(name)]`, also exported from the main entry.
+The loader gets the name as written: only `defaultLoader` knows aliases like `javascript`, a loader without it lists the ones it accepts.
 
 For full tree-shaking, `tokenizeWith` takes every language from the caller, the sub-languages too (`html` uses `css` and `js`, `js` uses `jsdoc`, `todo` and `regex`). A missing one is left without inner highlighting, and an alias needs its own key (`javascript: js`):
 
@@ -227,7 +227,7 @@ Give a language name and the main entry loads its grammar, so its functions are 
 | | `highlightHTML(src, lang, opt?)` | Highlight a string, resolves to an HTML string |
 | | `highlightANSI(src, lang, theme)` | Highlight a string, resolves to an ANSI string for terminals |
 | | `tokenize(src, lang, onToken)` | Loader-based tokenizer, calls `onToken(text, type)` |
-| | `setLoader(loader)` / `defaultLoader` / `realName(name)` | Replace or compose how language names are resolved |
+| | `setLoader(loader)` / `defaultLoader` | Replace or compose how language names are resolved |
 | [`.../detect`](src/detect.js) | `detectLanguage(code)` | Guess the language, `'plain'` when unsure |
 | [`.../tokenize`](src/tokenize.js) | `tokenizeWith(src, lang, onToken, opt?)`, `tokenizer` | Synchronous tokenizer (and its generator), languages given by the caller |
 | [`.../languages`](src/languages/) | one named export per language | Grammars, import only what you need |
