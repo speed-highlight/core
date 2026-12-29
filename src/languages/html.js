@@ -1,5 +1,6 @@
 /**
  * @name HTML
+ * @alias htm
  * @support inline style and event handlers
  */
 

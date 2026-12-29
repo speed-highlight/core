@@ -44,20 +44,30 @@
  * lines, in a gutter laid out inside the block
  */
 
+import aliases from './aliases.js';
 import { tokenizer } from './tokenize.js';
 
 /**
- * Loader of the bundled languages, can be called
- * by a custom loader as its fallback
+ * The bundled language a name or an alias stands for, in any case
+ *
+ * @param {string} name The name as written, e.g. `JavaScript`
+ * @returns {string} The name of its file, e.g. `js`
+ */
+const realName = name => aliases[name = name.toLowerCase()] ?? name;
+
+/**
+ * Loader of the bundled languages, can be called by a custom loader as its fallback
  *
  * @type {ShjLanguageLoader}
  */
-export const defaultLoader = name => import(`./languages/${name}.js`);
+export const defaultLoader = name => import(`./languages/${realName(name)}.js`);
 
-let loader = defaultLoader;
+let loader = defaultLoader,
+	/** @type {Record<string, ReturnType<ShjLanguageLoader>>} */
+	cache = {};
 
 /**
- * Replace how language names are loaded, call it before highlighting
+ * Replace how language names are loaded
  *
  * @example
  * setLoader(name => customs[name] ?? defaultLoader(name));
@@ -66,11 +76,11 @@ let loader = defaultLoader;
  */
 export function setLoader(newLoader) {
 	loader = newLoader;
+	cache = {};
 }
 
-const cache = /** @type {Object<string, ReturnType<ShjLanguageLoader>>} */ ({}),
-	sanitize = (str = '') =>
-		str.replaceAll('&', '&#38;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const sanitize = (str = '') =>
+	str.replaceAll('&', '&#38;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 /**
  * Create a HTML element with the right token styling

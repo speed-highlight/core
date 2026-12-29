@@ -52,11 +52,12 @@ const parseLanguageMeta = file => {
 	const name = comment?.match(/@name\s+(.+)/)?.[1]?.trim();
 	if (!name)
 		throw new Error(`src/languages/${file}.js is missing a "@name" doc comment, needed to generate the README table`);
+	const alias = comment.match(/@alias (.+)/)?.[1].replace(/[^, ]+/g, '`$&`') ?? '';
 	const support = comment.match(/@support\s+(.+)/)?.[1]?.trim() ?? '';
 	// a language can spell out its own Detection cell, for the cases the
 	// detect.js scan gets wrong (js is detected, but reported as ts)
 	const detect = comment.match(/@detect\s+(.+)/)?.[1]?.trim();
-	return { name, support, detect };
+	return { name, alias, support, detect };
 };
 
 const parseDetectedLanguages = () => {
@@ -68,19 +69,19 @@ const buildLanguagesTable = () => {
 	const detected = parseDetectedLanguages();
 	const files = parseLanguageFiles();
 	const rows = files.map(file => {
-		const { name, support, detect } = parseLanguageMeta(file);
+		const { name, alias, support, detect } = parseLanguageMeta(file);
 		const cssClass = `\`shj-lang-${file}\``;
 		// an explicit @detect wins, remove it if the language gets a real
 		// entry in detect.js
 		const detection = detect ?? (detected.has(file) ? '✅' : '❌');
 		const size = sizeCell(`dist/languages/${file}.js`, `src/languages/${file}.js`);
-		return `| ${name} | ${cssClass} | ${support} | ${detection} | ${size} |`;
+		return `| ${name} | ${cssClass} | ${alias} | ${support} | ${detection} | ${size} |`;
 	});
 	const total = files.reduce((sum, file) => sum + (gzipSizeOf(`dist/languages/${file}.js`) ?? 0), 0);
 
 	return [
-		`| Name | [CSS Class](#web-usage) | Support | Detection | Size (gzip, ${formatSize(total)} total) |`,
-		'| --- | --- | --- | --- | --- |',
+		`| Name | [CSS Class](#web-usage) | Also as | Support | Detection | Size (gzip, ${formatSize(total)} total) |`,
+		'| --- | --- | --- | --- | --- | --- |',
 		...rows
 	].join('\n');
 };

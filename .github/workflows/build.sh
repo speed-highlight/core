@@ -31,6 +31,9 @@ minify_js () {
 
 rm -rf $out_dir
 
+# before the bundling, the core includes it
+node scripts/generate-aliases.js
+
 for file in $(find $in_dir \( -name "*.ts" -or -name "*.js" \) -type f); do
 	minify_js $file &
 done
