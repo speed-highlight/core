@@ -1,0 +1,7 @@
+/^(?:[^\]/"']|\\.)*?$/gimsuy
+/[[^\]-a\\]+(?<name>\p{L}{2,}|\d{3}|x{1,2}?)\k<name>/v
+/a|b\/c|(?<=\$)d(?!e)/
+not a regex, TODO: it's a comment
+
+/[never closed (|^$
+/\u{1F600}\x41[\b]{,3}/u

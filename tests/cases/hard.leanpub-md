@@ -1,0 +1,17 @@
+# A *title* with `code`
+
+leanpub-start-insert
+const it = "it's"; // new
+leanpub-end-insert
+leanpub-start-delete
+leanpub-end-delete
+text leanpub-start-delete **bold** leanpub-end-delete text
+```js
+leanpub-start-insert
+let a = `b ${c}`;
+leanpub-end-insert
+```
+leanpub-end-insert alone
+- a list
+leanpub-start-insert
+<b>never closed</b>

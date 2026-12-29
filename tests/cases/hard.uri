@@ -1,0 +1,10 @@
+# TODO: a comment
+https://user.name:p4ss@sub.example.co.uk:8080/a/b.html?x=1&y=a%20b&z#top
+//cdn.example.com/x.js
+/relative/path?q=a:b@c.d
+mailto:first.last+tag@example.com?subject=a&cc=b@c.d
+file:///C:/a%20b/c.txt
+http://[::1]:3000/
+https://例え.jp/パス#a-b
+urn:isbn:0451450523
+localhost:3000/#/route

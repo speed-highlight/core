@@ -1,0 +1,17 @@
+$ git status --short "a b"
+git
+github is not git
+commit 1a2b3c4d
+commit message here
+Author: A O'Neil <a@b.c>
+
+    fix: don't "break" the next line
+
+# TODO: a comment, 'quoted
+ # not at the start
+diff --git a/x b/x
+@@ -1,2 +1 @@
+-it's gone
++"new
+ same
+Your branch is ahead of 'origin/main' by 2 commits.

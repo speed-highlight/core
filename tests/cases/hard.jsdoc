@@ -1,0 +1,10 @@
+/**
+ * TODO: it's a {@link Map} of {Record<string, number[]>} IDEAS
+ * @param {string | null} [name="a b"] - the name, or [none]
+ * @param {{ a: number, b?: string }} opts
+ * @param {(a: string) => void} [cb=() => {}]
+ * @returns {Promise<Array<import('./a.js').B>>} an email a@b.c
+ * @type {never closed
+ * @example [1, 2] FIXME
+ * @template {keyof T} K
+ */

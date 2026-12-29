@@ -1,0 +1,12 @@
+POST /a/b?x=1&y="z" HTTP/1.1
+Host: localhost:8080
+X-Request-Id: 1f3a-GET-2
+Accept: text/html;q=0.9, */*; charset="utf-8"
+If-None-Match: W/"abc
+Cookie: a=b; PUT=1; it's=1
+date: Tue, 02-Jan-2024 13:42:00 GMT
+GETTER: no
+
+{"a": [1, true, null], "GET /": "HTTP/1.1"}
+
+{"b": 2}
