@@ -26,7 +26,7 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	},
 	{
 		// relative or absolute path
-		type: "oper",
+		type: 'oper',
 		match: /(?<=\s|^)\.*\/[a-z/_.-]+/gi,
 	},
 	{
@@ -45,18 +45,13 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 		type: 'bool',
 		match: /(?<=\s|^)(true|false)(?=\s|$)/g
 	},
-	// {
-	// 	// function definition
-	// 	type: 'func',
-	// 	match: /(?<=\s|^)[a-z_]+(?=\s*\()/g
-	// },
 	{
 		type: 'oper',
 		match: /[=(){}<>!]+/g
 	},
 	{
 		type: 'var',
-		match: /(?<=\s|^)[\w_]+(?=\s*=)/g
+		match: /(?<=\s|^)\w+(?=\s*=)/g
 	},
 	variable
 ]);

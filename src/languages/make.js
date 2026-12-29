@@ -16,7 +16,7 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	},
 	{
 		type: 'class',
-		match: /.PHONY:/gm
+		match: /.PHONY:/g
 	},
 	{
 		type: 'section',

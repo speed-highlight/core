@@ -21,7 +21,7 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	},
 	{
 		type: 'num',
-		match: /\.?\d[\d.oxa-fA-F-]*|\bNULL\b/gi
+		match: /\.?\d[\d.oxa-f-]*|\bNULL\b/gi
 	},
 	{
 		type: 'bool',

@@ -24,14 +24,14 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	},
 	{
 		type: 'oper',
-		match: /[/*+:?&|%^~=!,<>.^-]+/g
+		match: /[/*+:?&|%^~=!,<>.-]+/g
 	},
 	{
 		type: 'class',
-		match: /\b[A-Z][\w_]*\b/g
+		match: /\b[A-Z]\w*\b/g
 	},
 	{
 		type: 'func',
-		match: /[a-zA-Z_][\w_]*(?=\s*!?\s*\()/g
+		match: /[a-zA-Z_]\w*(?=\s*!?\s*\()/g
 	}
 ]);

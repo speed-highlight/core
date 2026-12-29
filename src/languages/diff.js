@@ -12,7 +12,7 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	},
 	{
 		type: 'kwd',
-		match: /!.*/gm
+		match: /!.*/g
 	},
 	{
 		type: 'section',

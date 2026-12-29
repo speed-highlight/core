@@ -4,7 +4,7 @@
 export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	{
 		type: 'cmnt',
-		match: /(;|#).*/gm
+		match: /(;|#).*/g
 	},
 	{
 		expand: 'str'

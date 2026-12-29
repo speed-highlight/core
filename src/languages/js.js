@@ -89,14 +89,14 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	},
 	{
 		type: 'oper',
-		match: /[/*+:?&|%^~=!,<>.^-]+/g
+		match: /[/*+:?&|%^~=!,<>.-]+/g
 	},
 	{
 		type: 'class',
-		match: /\b[A-Z][\w_]*\b/g
+		match: /\b[A-Z]\w*\b/g
 	},
 	{
 		type: 'func',
-		match: /[a-zA-Z$_][\w$_]*(?=\s*((\?\.)?\s*\(|=\s*(\(?[\w,{}\[\])]+\)? =>|function\b)))/g
+		match: /[a-zA-Z$_][\w$]*(?=\s*((\?\.)?\s*\(|=\s*(\(?[\w,{}\[\])]+\)? =>|function\b)))/g
 	}
 ]);
