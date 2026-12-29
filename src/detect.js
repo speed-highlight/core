@@ -7,7 +7,7 @@
  * @type {Partial<Record<ShjBuiltinLanguage, [RegExp, number][]>>}
  */
 const languages = {
-	bash: [[/#!(\/usr)?\/bin\/(ba)?sh/g, 500], [/\b(if|elif|then|fi|echo)\b|\$/g, 10]],
+	bash: [[/#! *(\/usr)?\/bin\/(ba)?sh/g, 500], [/\b(if|elif|then|fi|echo)\b|\$/g, 10]],
 	html: [[/<\/?[a-z-]+[^\n>]*>/g, 10], [/^\s+<!DOCTYPE\s+html/g, 500]],
 	http: [[/^(GET|HEAD|POST|PUT|DELETE|PATCH|HTTP)\b/g, 500]],
 	// js: [[/\b(console|await|async|function|export|import|this|class|for|let|const|map|join|require|document|window)\b/g, 10]],
