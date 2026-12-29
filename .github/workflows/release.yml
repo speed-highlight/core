@@ -35,6 +35,8 @@ jobs:
       - run: npm audit signatures
       - run: npm run build
       - run: npm test
+        # a test stuck on a slow regex cannot stop itself
+        timeout-minutes: 10
 
       - name: Auto commit
         run: |
