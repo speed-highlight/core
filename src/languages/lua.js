@@ -3,7 +3,7 @@
  */
 export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	{
-		match: /^#!.*|--(\[(=*)\[[^]*?\]\2\]|.*)/g,
+		match: /^#!.*|--(\[(=*)\[[^]*?(\]\2\]|$)|.*)/g,
 		type: 'cmnt',
 		sub: 'todo'
 	},
@@ -27,6 +27,6 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	},
 	{
 		type: 'func',
-		match: /[a-z_]+(?=\s*[({])/g
+		match: /\b[a-z_]\w*(?=\s*[({])/gi
 	}
 ]);

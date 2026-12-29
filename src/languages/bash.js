@@ -2,11 +2,13 @@
  * @name Bash
  */
 
-/** @type {import('../index.js').ShjRule} */
-let variable = {
-	type: 'var',
-	match: /\$\w+|\${[^}]*}|\$\([^)]*\)/g
-};
+/** @type {import('../index.js').ShjGrammar} */
+let variable = [
+	{ type: 'var', match: /\$\w+/g },
+	// both can hold one more level of brackets
+	{ type: 'var', match: /\${([^{}]|{[^{}]*})*}/g },
+	{ type: 'var', match: /\$\(([^()]|\([^()]*\))*\)/g }
+];
 
 export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	{
@@ -22,7 +24,7 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	{
 		type: 'str',
 		match: /"([^"\r\n\\]|\\[^])*"?/g,
-		sub: [ variable ]
+		sub: variable
 	},
 	{
 		// relative or absolute path
@@ -37,9 +39,10 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 		expand: 'num'
 	},
 	{
-		// command
+		// command. (?!\s) is for speed: without it, every space of a long run
+		// looks back over all the ones before it
 		type: 'func',
-		match: /(?<=(^|\||\&\&|\;)\s*)[a-z_.-]+(?=\s|$)/gmi
+		match: /(?!\s)(?<=(^|[|;]|[^<>\\]&)\s*)[a-z_.-]+(?=\s|$)/gmi
 	},
 	{
 		type: 'bool',
@@ -53,5 +56,5 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 		type: 'var',
 		match: /(?<=\s|^)\w+(?=\s*=)/g
 	},
-	variable
+	...variable
 ]);

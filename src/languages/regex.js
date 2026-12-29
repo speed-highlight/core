@@ -12,11 +12,11 @@ export default /** @satisfies {import('../index.js').ShjLanguageData} */ ({
 	},
 	{
 		type: 'num',
-		match: /\[((?!\])[^\\]|\\.)*\]/g
+		match: /\[([^\\\]]|\\.)*\]?/g
 	},
 	{
 		type: 'kwd',
-		match: /\||\^|\$|\\.|\w+($|\r|\n)/g
+		match: /\||\^|\$|\\.|\b\w+($|\r|\n)/g
 	},
 	{
 		type: 'var',

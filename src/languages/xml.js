@@ -8,14 +8,13 @@ let
 export let
 	name = `[${nameStartChar}][${nameChar}]*`,
 	/**
-	 * The attributes of a tag, given the regex source of an attribute name
-	 * @type {(attribute: string) => string}
+	 * The rest of a tag, up to its `>`. Keep what follows it optional: then a tag
+	 * that never closes still matches, and is not read again
 	 */
-	attributes = attribute => `(\\s+${attribute}\\s*(=\\s*([^"'>\\s][^>\\s]*|("|')(\\\\[^]|(?!\\4)[^])*\\4?)?)?)*\\s*`,
-	properties = attributes(name),
+	restOfTag = `([^<=>]|=\\s*("[^"]*"?|'[^']*'?)?)*`,
 	/** @type {{ match: RegExp, sub: import('../index.js').ShjGrammar }} */
 	xmlElement = {
-		match: RegExp(`<[\/!?]?${name}${properties}[\/!?]?>`, 'g'),
+		match: RegExp(`<[\/!?]?${name}${restOfTag}>?`, 'g'),
 		sub: [
 			{
 				type: 'var',
@@ -29,7 +28,8 @@ export let
 			},
 			{
 				type: 'str',
-				match: /=\s*([^"'>\s][^>\s]*|("|')(\\[^]|(?!\2)[^])*\2?)/g,
+				// a value, or the quoted ids of a doctype, which have no `=`
+				match: /=\s*([^"'>\s][^>\s]*|"[^"]*"?|'[^']*'?)|"[^"]*"|'[^']*'/g,
 				sub: [
 					{
 						type: 'oper',
@@ -48,38 +48,35 @@ export let
 		]
 	};
 
+const
+	// not \s, which shares a few characters with the names: a regex could read them in two ways
+	space = '[ \\t\\r\\n]',
+	onlyAttributes = `${name}(${space}+${name}(${space}*=${space}*("[^"]*"|'[^']*'|[^\\s"'<>]+))?)*${space}*\\??>`;
+
 export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	{
-		match: /<!--[^]*?-->/g,
+		match: /<!--[^]*?(-->|$)/g,
 		type: 'cmnt',
 		sub: 'todo'
 	},
 	{
 		type: 'class',
-		match: /<!\[CDATA\[[\s\S]*?\]\]>/gi
+		match: /<!\[CDATA\[[^]*?(]]>|$)/gi
 	},
-	xmlElement,
+	// an instruction is a string, unless it only holds attributes: then it is read as an element
 	// https://github.com/speed-highlight/core/issues/49
 	{
 		type: 'str',
-		match: RegExp(`<\\?${name}([^?]|\\?[^?>])*\\?+>`, 'g'),
+		match: RegExp(`<\\?(?!${onlyAttributes})${name}[^]*?(\\?>|$)`, 'g'),
 		sub: [
-			{
-				type: 'var',
-				match: RegExp(`^<\\?${name}`, 'g'),
-				sub: [
-					{
-						type: 'oper',
-						match: /^<\?/g
-					}
-				]
-			},
+			xmlElement.sub[0],
 			{
 				type: 'oper',
-				match: /\?+>$/g
+				match: /\?>$/g
 			}
 		]
 	},
+	xmlElement,
 	{
 		type: 'var',
 		match: /&(#x?)?[\da-z]{1,8};/gi

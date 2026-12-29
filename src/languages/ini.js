@@ -9,11 +9,11 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	},
 	{
 		type: 'var',
-		match: /.*(?==)/g
+		match: /^.*(?==)/gm
 	},
 	{
 		type: 'section',
-		match: /^\s*\[.+\]\s*$/gm
+		match: /^[ \t]*\[.+\][ \t]*$/gm
 	},
 	{
 		type: 'oper',

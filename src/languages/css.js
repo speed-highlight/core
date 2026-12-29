@@ -2,9 +2,19 @@
  * @name CSS
  * @support comment, str, selector, units, function, ...
  */
-export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
+
+/** @type {import('../index.js').ShjRule} */
+const property = {
+	type: 'var',
+	// a name before a colon, in a declaration or in a prelude like (min-width: 1px),
+	// and a custom property anywhere. Both win over a selector
+	match: /--[\w-]+|(?<![\w-])[\w-]+(?=\s*:)/g
+};
+
+/** @type {import('../index.js').ShjGrammar} */
+const rules = [
 	{
-		match: /\/\*((?!\*\/)[^])*(\*\/)?/g,
+		match: /\/\*[^]*?(\*\/|$)/g,
 		type: 'cmnt',
 		sub: 'todo'
 	},
@@ -12,30 +22,12 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 		expand: 'str'
 	},
 	{
-		type: 'var',
-		// a name before a colon is a property, and a custom property is one
-		// anywhere, so both win over the selector guessed below, which a
-		// nested block would otherwise take them for
-		match: /--[\w-]+|\b[\w-]+(?=\s*:)/g
-	},
-	{
 		type: 'kwd',
-		// (?=([a-z-]+))\2 fakes an atomic group (JS has none), avoiding
-		// catastrophic backtracking a plain [a-z-]+ would have here
-		match: /@[\w-]+\b|!important\b|\b(and|not|only|or)\b|\b(?=([a-z-]+))\2(?=[^{}]*{)/g
-	},
-	{
-		type: 'var',
-		// (?!\d) keeps a number that opens a value (.3s) out of the class selectors
-		match: /(::?|\.)(?!\d)[\w-]+(?=[^{}]*{)/g
-	},
-	{
-		type: 'func',
-		match: /#[\w-]+(?=[^{}]*{)/g
+		match: /@[\w-]+\b|!important\b|\b(and|not|only|or)\b/g
 	},
 	{
 		type: 'num',
-		match:  /#[\da-f]{3,8}/gi
+		match: /#[\da-f]{3,8}/gi
 	},
 	{
 		type: 'num',
@@ -49,7 +41,7 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 		]
 	},
 	{
-		match: /url\([^)]*\)/g,
+		match: /url\([^()]*\)/g,
 		sub: [
 			{
 				type: 'func',
@@ -63,10 +55,40 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	},
 	{
 		type: 'func',
-		match: /\b[a-zA-Z][\w-]*(?=\s*\()/g
+		match: /(?<![\w-])-?[a-z][\w-]*(?=\s*\()/gi
 	},
 	{
 		type: 'num',
 		match: /\b[a-z-]+\b/g
+	}
+];
+
+/** @type {import('../index.js').ShjGrammar} */
+const selector = [
+	{
+		type: 'kwd',
+		match: /\b[a-z-]+/g
+	},
+	{
+		type: 'var',
+		// (?!\d) keeps the .5em of a media query out of the class selectors
+		match: /(::?|\.)(?!\d)(\\[^]|[\w-])+/g
+	},
+	{
+		type: 'func',
+		match: /#[\w-]+/g
+	}
+];
+
+const
+	declaration = [property, ...rules],
+	prelude = [property, ...selector, ...rules];
+
+export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
+	{
+		// one statement at a time, the `{};` in a comment, a string, an url or
+		// after a `\` do not end it. What opens a block is a selector or the prelude of an at-rule
+		match: /(\/\*[^]*?(\*\/|$)|(["'])(\\[^]|(?!\3)[^\r\n\\])*\3?|url\([^()]*\)|\\[^]|[^{};])+{?/g,
+		sub: code => code.endsWith('{') ? prelude : declaration
 	}
 ]);

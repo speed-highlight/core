@@ -79,3 +79,8 @@ test('without any of the rules, the colors of a file change', () => {
 		walk(grammar.sub ?? grammar, lang);
 	deepStrictEqual(unused, []);
 });
+
+test('xml.js still exports the name regex, which other projects import', async () => {
+	const { name } = /** @type {any} */ (await import('../src/languages/xml.js'));
+	ok(RegExp(`^${name}$`).test('xsl:template') && !RegExp(`^${name}$`).test('1a'));
+});
