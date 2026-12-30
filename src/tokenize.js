@@ -58,6 +58,12 @@ const expandData = {
 };
 
 /**
+ * How many characters the rules can read twice in one call, so that the time stays
+ * linear. Past it, a rule skips what it already read and may miss a few tokens
+ */
+const maxReread = 1e7;
+
+/**
  * Find the tokens in the given code, yielding the name of every
  * language it needs and expecting it to be sent back
  *
@@ -69,12 +75,25 @@ const expandData = {
  * @yields {string} The name of a language to resolve
  * @returns {Generator<string, void, ShjLanguageData|undefined>}
  */
-export function* tokenizer(src, lang, onToken, fallback) {
+export function tokenizer(src, lang, onToken, fallback) {
+	return region(src, lang, onToken, fallback, { count: 0 });
+}
+
+/**
+ * What `tokenizer` runs on the code, then on every part of it that a rule gives a sub
+ *
+ * @param {string} src
+ * @param {string|ShjLanguageData} lang
+ * @param {ShjTokenCallback} onToken
+ * @param {ShjToken|undefined} fallback
+ * @param {{ count: number }} reread Characters read twice so far, shared with the subs
+ * @returns {Generator<string, void, ShjLanguageData|undefined>}
+ */
+function* region(src, lang, onToken, fallback, reread) {
 	// outside the try so the catch can emit only what is left
 	let i = 0;
 	try {
 		let m,
-			match,
 			cache = [],
 			// an unknown language leaves data undefined, the throw makes the catch emit plain text
 			data = /** @type {any} */ (typeof lang === 'string' ? yield lang : lang),
@@ -84,12 +103,17 @@ export function* tokenizer(src, lang, onToken, fallback) {
 		while (i < src.length) {
 			let first;
 			for (m = arr.length; m-- > 0;) {
-				const rule = arr[m],
-					part = rule.expand ? expandData[rule.expand] : rule;
+				let found = cache[m];
 				// do not call again exec if the previous result is sufficient
-				if (cache[m] === undefined || cache[m].match.index < i) {
-					part.match.lastIndex = i;
-					match = part.match.exec(src);
+				if (!found || found.index < i) {
+					const rule = arr[m],
+						part = rule.expand ? expandData[rule.expand] : rule,
+						// the last match of this rule can end after i, when another rule won over
+						// it and ended inside it: what is between the two is read twice
+						end = Math.max(i, found?.end ?? 0);
+					reread.count += end - i;
+					part.match.lastIndex = reread.count > maxReread ? end : i;
+					const match = part.match.exec(src);
 					if (match === null) {
 						// no more match with this regex can be disposed
 						arr.splice(m, 1);
@@ -97,16 +121,11 @@ export function* tokenizer(src, lang, onToken, fallback) {
 						continue;
 					}
 					// save match for later use to decrease performance cost
-					cache[m] = { match, lastIndex: part.match.lastIndex };
+					found = cache[m] = { part, index: match.index, text: match[0], end: part.match.lastIndex };
 				}
 				// check if it the first match in the string
-				if (cache[m].match[0] && (!first || cache[m].match.index <= first.index))
-					first = {
-						part,
-						index: cache[m].match.index,
-						match: cache[m].match[0],
-						end: cache[m].lastIndex
-					}
+				if (found.text && (!first || found.index <= first.index))
+					first = found;
 			}
 			if (!first)
 				break;
@@ -117,13 +136,13 @@ export function* tokenizer(src, lang, onToken, fallback) {
 			i = first.index;
 			const part = first.part;
 			if (part.sub)
-				yield* tokenizer(first.match,
+				yield* region(first.text,
 					typeof part.sub === 'string' ? part.sub :
-					typeof part.sub === 'function' ? part.sub(first.match) :
+					typeof part.sub === 'function' ? part.sub(first.text) :
 					/** @type {ShjLanguageData} */ (part),
-					onToken, part.type);
+					onToken, part.type, reread);
 			else
-				onToken(first.match, part.type);
+				onToken(first.text, part.type);
 			i = first.end;
 		}
 		onToken(src.slice(i, src.length), data.type);

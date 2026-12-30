@@ -1,0 +1,25 @@
+%YAML 1.2
+--- # TODO: it's a "document"
+key: value # comment
+"quoted key": 'it''s'
+2fa_enabled: Yes
+a-b_c: !!str 12
+url: http://a.b:80/c#not-a-comment
+time: 12:30:45
+literal: |
+  key: not a key # not a comment
+  "quote
+
+  still in it
+folded: >-
+  a: b
+after: No
+list:
+  - a: 1
+    b: [x, "y: z", {k: v}]
+  - - nested
+anchor: &id { <<: *base }
+yes: nope
+multi: "never closed
+last: 1e3
+...

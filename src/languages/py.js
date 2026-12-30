@@ -22,7 +22,7 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 				match: /{([^{}]|{[^{}]*})*}/g,
 				sub: [
 					{
-						match: /(?!^{)[^]*(?=}$)/g,
+						match: /(?<=^{)[^]+(?=}$)/g,
 						sub: 'py'
 					}
 				]
@@ -50,7 +50,7 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	},
 	{
 		type: 'func',
-		match: /[a-z_]\w*(?=\s*\()/gi
+		match: /\b[a-z_]\w*(?=\s*\()/gi
 	},
 	{
 		type: 'oper',
@@ -58,6 +58,6 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	},
 	{
 		type: 'class',
-		match: /\b[A-Z][\w_]*\b/g
+		match: /\b[A-Z]\w*\b/g
 	}
 ]);

@@ -5,15 +5,15 @@
  */
 export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	{ // js objects
-		match: /(("|')((?!\2)[^\r\n\\]|\\[^])*\2|[a-zA-Z]\w*)(?=\s*:)/g
+		match: /((?<!\\)("|')((?!\2)[^\r\n\\]|\\[^])*\2|\b[a-z]\w*)(?=\s*:)/gi
 	},
 	{ // jsdoc comments
-		match: /\/\*\*((?!\*\/)[^])*(\*\/)?/g,
+		match: /\/\*\*[^]*?(\*\/|$)/g,
 		type: 'cmnt',
 		sub: 'jsdoc'
 	},
 	{ // comments
-		match: /\/\/.*\n?|\/\*((?!\*\/)[^])*(\*\/)?/g,
+		match: /\/\/.*\n?|\/\*[^]*?(\*\/|$)/g,
 		type: 'cmnt',
 		sub: 'todo'
 	},
@@ -52,7 +52,7 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 						match: /^\${|}$/g
 					},
 					{
-						match: /(?!^\$|{)[^]+(?=}$)/g,
+						match: /(?<=^\${)[^]+(?=}$)/g,
 						sub: 'js'
 					}
 				]
@@ -67,8 +67,9 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	},
 	{
 		// a division can only follow a value, so a slash anywhere else opens a
-		// regex, the keywords being spelled out as they too end in a word char
-		match: /(?<=[^\w$)\]'"`\s]\s*|\b(case|do|else|in|instanceof|new|of|return|throw|typeof|void|yield|await)\s+|^\s*)\/((?!\/)[^\r\n\\]|\\.)+\/\w*/gm,
+		// regex, the keywords being spelled out as they too end in a word char.
+		// A slash inside [] does not close it
+		match: /\/(?<=([^\w$)\]'"`\s\\]\s*|\b(case|do|else|in|instanceof|new|of|return|throw|typeof|void|yield|await)\s+|^\s*)\/)(?![/>])(\[(\\.|[^\]\\\r\n])*\]?|\\.|[^/[\\\r\n])+\/?\w*/gm,
 		type: 'oper',
 		sub: 'regex'
 	},
@@ -89,14 +90,14 @@ export default /** @satisfies {import('../index.js').ShjGrammar} */ ([
 	},
 	{
 		type: 'oper',
-		match: /[/*+:?&|%^~=!,<>.^-]+/g
+		match: /[/*+:?&|%^~=!,<>.-]+/g
 	},
 	{
 		type: 'class',
-		match: /\b[A-Z][\w_]*\b/g
+		match: /\b[A-Z]\w*\b/g
 	},
 	{
 		type: 'func',
-		match: /[a-zA-Z$_][\w$_]*(?=\s*((\?\.)?\s*\(|=\s*(\(?[\w,{}\[\])]+\)? =>|function\b)))/g
+		match: /(?<![\w$])[a-zA-Z$_][\w$]*(?=\s*((\?\.\s*)?\(|=\s*(\(?[\w,{}\[\])]+\)? =>|function\b)))/g
 	}
 ]);

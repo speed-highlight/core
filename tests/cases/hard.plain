@@ -1,0 +1,4 @@
+it's "quoted" and "it's \"escaped\" too"
+"never closed
+the next line, `code` // not a comment # 12 true
+""
